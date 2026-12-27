@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室</title>
+    <title>ふじみ野市のホームページ制作料金｜月額100円〜 ふじみ野DX支援室</title>
     <meta name="description"
         content="ふじみ野市の店舗・会社向けホームページ制作料金。独自ドメイン管理込み月額100円〜の1ページプランと、複数ページ・予約導線などの個別見積もりプランをご案内します。料金はページ数や機能に応じて事前にお見積もりします。">
     <meta name="robots" content="index, follow">
@@ -12,8 +12,8 @@
     <meta name="geo.placename" content="ふじみ野市, 埼玉県">
     <link rel="canonical" href="https://fujimino.fyi/pricing.html">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="地域DX支援室">
-    <meta property="og:title" content="ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室">
+    <meta property="og:site_name" content="ふじみ野DX支援室">
+    <meta property="og:title" content="ふじみ野市のホームページ制作料金｜月額100円〜 ふじみ野DX支援室">
     <meta property="og:description" content="ふじみ野市の店舗・会社向けホームページ制作料金。月額100円〜のプランと個別見積もりをご案内します。料金は事前にお見積もりします。">
     <meta property="og:url" content="https://fujimino.fyi/pricing.html">
     <meta property="og:locale" content="ja_JP">
@@ -66,7 +66,7 @@
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden pb-20 md:pb-0">
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden">
 
     <!-- 初期ロードアニメーション -->
     <div id="pageLoader" class="fixed inset-0 z-[100] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4">
@@ -110,7 +110,7 @@
                 <a href="index.html" class="flex items-center gap-2 font-bold text-base sm:text-lg text-slate-900 shrink-0">
                     <span
                         class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs sm:text-sm font-black tracking-tighter">DX</span>
-                    <span data-i18n="brand">地域DX支援室</span>
+                    <span data-i18n="brand">ふじみ野DX支援室</span>
                 </a>
                 <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
                     <a href="pricing.html" data-i18n="nav.pricing" class="text-blue-600 font-bold">料金プラン</a>
@@ -206,9 +206,24 @@
                         </div>
                     </div>
                     <a href="index.html#contact" data-i18n="nav.cta"
-                        class="px-3.5 sm:px-5 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-bold hover:bg-blue-700 active:scale-95 transition-all shadow-sm">
+                        class="hidden md:inline-flex px-3.5 sm:px-5 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-bold hover:bg-blue-700 active:scale-95 transition-all shadow-sm">
                         無料相談
                     </a>
+                    <details class="relative md:hidden">
+                        <summary aria-label="メニューを開く"
+                            class="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </summary>
+                        <nav class="absolute right-0 top-full z-50 mt-2 flex w-56 flex-col rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                            <a href="pricing.html" data-i18n="nav.pricing" class="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">料金プラン</a>
+                            <a href="cases.html" data-i18n="nav.cases" class="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">制作実績</a>
+                            <a href="documents.html" data-i18n="nav.documents" class="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">資料</a>
+                            <a href="index.html#calendar" data-i18n="nav.calendar" class="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">予約カレンダー</a>
+                            <a href="index.html#contact" data-i18n="nav.cta" class="mt-1 rounded-xl bg-blue-600 px-3 py-2.5 text-center text-sm font-bold text-white hover:bg-blue-700">無料相談</a>
+                        </nav>
+                    </details>
                 </div>
             </div>
         </header>
@@ -359,33 +374,14 @@
         <p data-i18n="footer.areas" class="text-slate-400">
             対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域
         </p>
-        <p data-i18n="footer.copy">© 2026 地域DX支援室. All rights reserved.</p>
+        <p data-i18n="footer.copy">© 2026 ふじみ野DX支援室. All rights reserved.</p>
     </footer>
-
-    <!-- スマホ専用：下部固定アクションバー -->
-    <div
-        class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
-        <div class="flex items-center gap-2 max-w-md mx-auto">
-            <a href="index.html" data-i18n="mobile.home"
-                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
-                🏠 トップ
-            </a>
-            <a href="cases.html" data-i18n="mobile.cases"
-                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
-                🏆 実績
-            </a>
-            <a href="index.html#contact" data-i18n="mobile.cta"
-                class="flex-[1.3] py-2.5 rounded-xl bg-blue-600 text-white text-center text-xs font-bold shadow-sm active:scale-95 transition-transform">
-                無料相談
-            </a>
-        </div>
-    </div>
 
     <script>
         const translations = {
             ja: {
-                pageTitle: 'ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室',
-                brand: '地域DX支援室',
+                pageTitle: 'ふじみ野市のホームページ制作料金｜月額100円〜 ふじみ野DX支援室',
+                brand: 'ふじみ野DX支援室',
                 'nav.pricing': '料金プラン',
                 'nav.cases': '制作実績',
                 'nav.documents': '資料',
@@ -425,14 +421,14 @@
                 'pricing.trialBook': '予約カレンダーを見る',
                 'pricing.trialContact': 'メールで相談する',
                 'footer.areas': '対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域',
-                'footer.copy': '© 2026 地域DX支援室. All rights reserved.',
+                'footer.copy': '© 2026 ふじみ野DX支援室. All rights reserved.',
                 'mobile.home': '🏠 トップ',
                 'mobile.cases': '🏆 実績',
                 'mobile.cta': '無料相談'
             },
             zh: {
-                pageTitle: '收费方案 | 地区DX支援室',
-                brand: '地区DX支援室',
+                pageTitle: '收费方案 | ふじみ野DX支援室',
+                brand: 'ふじみ野DX支援室',
                 'nav.pricing': '收费方案',
                 'nav.cases': '合作案例',
                 'nav.documents': '资料',
@@ -472,7 +468,7 @@
                 'pricing.trialBook': '查看预约日历',
                 'pricing.trialContact': '邮件咨询',
                 'footer.areas': '服务地区：日本埼玉县富士见野市（上福冈）、富士见市、川越市、三芳町、志木市、朝霞市及埼玉县全域',
-                'footer.copy': '© 2026 地区DX支援室. All rights reserved.',
+                'footer.copy': '© 2026 ふじみ野DX支援室. All rights reserved.',
                 'mobile.home': '🏠 首页',
                 'mobile.cases': '🏆 案例',
                 'mobile.cta': '免费咨询'
