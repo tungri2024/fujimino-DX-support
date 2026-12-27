@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ふじみ野市のホームページ制作・DX支援資料｜地域DX支援室</title>
+    <meta name="description"
+        content="ふじみ野市の店舗・会社向けホームページ制作や地域DX支援に関する資料・ガイドをご案内します。">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="JP-11">
+    <meta name="geo.placename" content="ふじみ野市, 埼玉県">
+    <link rel="canonical" href="https://fujimino.fyi/documents.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="地域DX支援室">
+    <meta property="og:title" content="ふじみ野市のホームページ制作・DX支援資料｜地域DX支援室">
+    <meta property="og:description" content="ふじみ野市の店舗・会社向けホームページ制作や地域DX支援に関する資料・ガイドをご案内します。">
+    <meta property="og:url" content="https://fujimino.fyi/documents.html">
+    <meta property="og:locale" content="ja_JP">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+        }
+
+        @media (hover: hover) {
+            .hover-card {
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
+            }
+
+            .hover-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.15);
+            }
+        }
+
+        @keyframes notice-marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .notice-marquee-track {
+            display: inline-flex;
+            width: max-content;
+            animation: notice-marquee 28s linear infinite;
+        }
+
+        .notice-marquee-wrap:hover .notice-marquee-track {
+            animation-play-state: paused;
+        }
+
+        #pageLoader {
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        #pageLoader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden pb-20 md:pb-0">
+
+    <!-- 初期ロードアニメーション -->
+    <div id="pageLoader" class="fixed inset-0 z-[100] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4">
+        <div class="relative w-14 h-14 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin"></div>
+            <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xs font-black tracking-tighter shadow-sm">DX</span>
+        </div>
+        <p id="pageLoaderText" class="text-xs sm:text-sm font-medium text-slate-500 animate-pulse">読み込み中...</p>
+    </div>
+
+    <!-- 固定トップエリア（お知らせバー＋ヘッダー） -->
+    <div class="sticky top-0 z-50">
+        <!-- お知らせスクロールバー -->
+        <div id="noticeBanner" class="bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center gap-2.5 sm:gap-3">
+                <span data-i18n="notice.badge"
+                    class="shrink-0 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] sm:text-xs font-bold tracking-wide">
+                    お知らせ
+                </span>
+                <button type="button" onclick="openNoticeModal()"
+                    class="flex-1 min-w-0 overflow-hidden text-left cursor-pointer notice-marquee-wrap focus:outline-none">
+                    <div id="noticeMarqueeTrack" class="notice-marquee-track text-xs sm:text-sm text-slate-100">
+                        <span id="noticeMarqueeText1" class="pr-12 whitespace-nowrap">お知らせを読み込み中...</span>
+                        <span id="noticeMarqueeText2" class="pr-12 whitespace-nowrap" aria-hidden="true">お知らせを読み込み中...</span>
+                    </div>
+                </button>
+                <button type="button" onclick="openNoticeModal()" data-i18n="notice.viewAll"
+                    class="hidden sm:inline-flex shrink-0 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-sky-300 text-xs font-medium transition-colors">
+                    詳細を見る
+                </button>
+                <button type="button" onclick="closeNoticeBanner(event)" data-i18n-aria="notice.close" aria-label="閉じる"
+                    class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors text-base leading-none">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <!-- ヘッダーナビゲーション -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+                <a href="index.html" class="flex items-center gap-2 font-bold text-base sm:text-lg text-slate-900 shrink-0">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs sm:text-sm font-black tracking-tighter">DX</span>
+                    <span data-i18n="brand">地域DX支援室</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
+                    <a href="pricing.html" data-i18n="nav.pricing" class="hover:text-blue-600 transition-colors">料金プラン</a>
+                    <a href="cases.html" data-i18n="nav.cases" class="hover:text-blue-600 transition-colors">制作実績</a>
+                    <a href="documents.html" data-i18n="nav.documents" class="text-blue-600 font-bold">資料</a>
+                </nav>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- 言語切り替え（国旗ドロップダウン） -->
+                    <div class="relative" id="langDropdownWrap">
+                        <button type="button" onclick="toggleLangMenu(event)" id="langTriggerBtn"
+                            aria-haspopup="true" aria-expanded="false" aria-label="Language"
+                            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors">
+                            <span id="currentFlagIcon" class="flex items-center">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <circle cx="12" cy="8" r="4.5" fill="#bc002d" />
+                                </svg>
+                            </span>
+                            <svg class="w-3 h-3 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <div id="langMenu"
+                            class="hidden absolute right-0 mt-2 w-36 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50">
+                            <button type="button" onclick="setLanguage('ja')" data-lang-btn="ja"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <circle cx="12" cy="8" r="4.5" fill="#bc002d" />
+                                </svg>
+                                <span>日本語</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('zh')" data-lang-btn="zh"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#de2910" />
+                                    <polygon points="4.5,1.8 5.2,3.9 7.4,3.9 5.6,5.2 6.3,7.3 4.5,6 2.7,7.3 3.4,5.2 1.6,3.9 3.8,3.9" fill="#ffde00" />
+                                    <circle cx="9" cy="2.2" r="0.6" fill="#ffde00" />
+                                    <circle cx="10.4" cy="3.8" r="0.6" fill="#ffde00" />
+                                    <circle cx="10.4" cy="5.8" r="0.6" fill="#ffde00" />
+                                    <circle cx="9" cy="7.3" r="0.6" fill="#ffde00" />
+                                </svg>
+                                <span>中文</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <rect y="0" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="2.46" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="4.92" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="7.38" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="9.84" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="12.3" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="14.77" width="24" height="1.23" fill="#b22234" />
+                                    <rect width="10.5" height="8.6" fill="#3c3b6e" />
+                                    <circle cx="2.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="5.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="8.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="3.7" cy="4.3" r="0.5" fill="#ffffff" />
+                                    <circle cx="6.7" cy="4.3" r="0.5" fill="#ffffff" />
+                                    <circle cx="2.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                    <circle cx="5.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                    <circle cx="8.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                </svg>
+                                <span>English</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('vi')" data-lang-btn="vi"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#da251d" />
+                                    <polygon points="12,3 13.2,7 17.4,7 14,9.4 15.3,13 12,10.8 8.7,13 10,9.4 6.6,7 10.8,7" fill="#ff0" />
+                                </svg>
+                                <span>Tiếng Việt</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ko')" data-lang-btn="ko"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#fff" />
+                                    <path d="M12 4a4 4 0 0 1 0 8 2 2 0 0 0 0-4 2 2 0 0 1 0-4" fill="#cd2e3a" />
+                                    <path d="M12 12a4 4 0 0 1 0-8 2 2 0 0 0 0 4 2 2 0 0 1 0 4" fill="#0047a0" />
+                                    <g fill="#111">
+                                        <rect x="3" y="2.5" width="1" height="3.5" transform="rotate(-25 3 2.5)" />
+                                        <rect x="5" y="2.5" width="1" height="3.5" transform="rotate(-25 5 2.5)" />
+                                        <rect x="7" y="2.5" width="1" height="3.5" transform="rotate(-25 7 2.5)" />
+                                        <rect x="16" y="10" width="1" height="3.5" transform="rotate(-25 16 10)" />
+                                        <rect x="18" y="10" width="1" height="3.5" transform="rotate(-25 18 10)" />
+                                        <rect x="20" y="10" width="1" height="3.5" transform="rotate(-25 20 10)" />
+                                    </g>
+                                </svg>
+                                <span>한국어</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" data-i18n="nav.cta"
+                        class="px-3.5 sm:px-5 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-bold hover:bg-blue-700 active:scale-95 transition-all shadow-sm">
+                        無料相談
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- お知らせ全文モーダル -->
+    <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+        onclick="if (event.target === this) closeNoticeModal()">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <h2 data-i18n="notice.modalTitle" class="text-lg font-bold text-slate-900">お知らせ</h2>
+                </div>
+                <button type="button" onclick="closeNoticeModal()" data-i18n-aria="notice.close" aria-label="閉じる"
+                    class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-xl leading-none">
+                    ×
+                </button>
+            </div>
+            <div id="noticeModalBody"
+                class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line max-h-[60vh] overflow-y-auto">
+                お知らせを読み込み中...
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" onclick="closeNoticeModal()" data-i18n="notice.close"
+                    class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ヒーローセクション -->
+    <section class="hero-gradient text-white py-12 sm:py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span data-i18n="docs.badge"
+                class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-bold mb-4">
+                資料・ダウンロード
+            </span>
+            <h1 data-i18n="docs.title" class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+                配布資料一覧
+            </h1>
+            <p data-i18n="docs.subtitle" class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                サービス案内やDX支援に関する資料をご確認・ダウンロードいただけます。
+            </p>
+        </div>
+    </section>
+
+    <!-- 資料一覧 -->
+    <main class="py-12 sm:py-20 px-4 max-w-4xl mx-auto space-y-8">
+        <div id="documentsList" class="space-y-4">
+        </div>
+
+        <!-- 相談CTA -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center shadow-xl">
+            <h2 data-i18n="docs.ctaTitle" class="text-xl sm:text-2xl font-bold mb-3">
+                資料についてのご質問・ご相談はこちら
+            </h2>
+            <p data-i18n="docs.ctaDesc" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-6">
+                ご不明点や個別のお見積りについては、予約カレンダーまたはメールよりお気軽にご連絡ください。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="index.html#calendar" data-i18n="docs.ctaBook"
+                    class="w-full sm:w-auto px-7 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                    予約カレンダーを見る
+                </a>
+                <a href="index.html#contact" data-i18n="docs.ctaContact"
+                    class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-sm transition-colors">
+                    メールで相談する
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 資料プレビューモーダル -->
+    <div id="docPreviewModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/75 backdrop-blur-sm"
+        onclick="if (event.target === this) closeDocPreview()">
+        <div
+            class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-200 shrink-0">
+                <div class="min-w-0">
+                    <h2 id="docPreviewTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">--</h2>
+                    <p id="docPreviewFileName" class="text-xs font-mono text-slate-400 truncate"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <a id="docPreviewDownloadBtn" href="#" target="_blank" rel="noopener noreferrer"
+                        data-i18n="docs.download"
+                        class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors">
+                        ダウンロード
+                    </a>
+                    <button type="button" onclick="closeDocPreview()" data-i18n-aria="notice.close" aria-label="閉じる"
+                        class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-xl leading-none">
+                        ×
+                    </button>
+                </div>
+            </div>
+            <div id="docPreviewBody" class="flex-1 bg-slate-100 overflow-auto flex items-center justify-center p-2 sm:p-4">
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="py-8 px-4 text-center text-slate-500 text-xs bg-slate-950 border-t border-slate-800 space-y-2">
+        <p data-i18n="footer.areas" class="text-slate-400">
+            対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域
+        </p>
+        <p data-i18n="footer.copy">© 2026 地域DX支援室. All rights reserved.</p>
+    </footer>
+
+    <!-- スマホ専用：下部固定アクションバー -->
+    <div
+        class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="flex items-center gap-2 max-w-md mx-auto">
+            <a href="index.html" data-i18n="mobile.home"
+                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
+                🏠 トップ
+            </a>
+            <a href="cases.html" data-i18n="mobile.cases"
+                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
+                🏆 実績
+            </a>
+            <a href="index.html#contact" data-i18n="mobile.cta"
+                class="flex-[1.3] py-2.5 rounded-xl bg-blue-600 text-white text-center text-xs font-bold shadow-sm active:scale-95 transition-transform">
+                無料相談
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ja: {
+                pageTitle: 'ふじみ野市のホームページ制作・DX支援資料｜地域DX支援室',
+                brand: '地域DX支援室',
+                'nav.flow': 'ご利用の流れ',
+                'nav.services': 'サービス内容',
+                'nav.pricing': '料金プラン',
+                'nav.faq': 'よくある質問',
+                'nav.calendar': '予約カレンダー',
+                'nav.cases': '制作実績',
+                'nav.documents': '資料',
+                'nav.cta': '無料相談',
+                'notice.badge': 'お知らせ',
+                'notice.viewAll': '詳細を見る',
+                'notice.close': '閉じる',
+                'notice.modalTitle': 'お知らせ',
+                'notice.loading': 'お知らせを読み込み中...',
+                'notice.empty': '現在、新しいお知らせはありません。',
+                'notice.error': 'お知らせの読み込みに失敗しました。',
+                'docs.badge': '資料・ダウンロード',
+                'docs.title': '配布資料一覧',
+                'docs.subtitle': 'サービス案内やDX支援に関する資料をご確認・ダウンロードいただけます。',
+                'docs.loading': '資料一覧を読み込み中...',
+                'docs.empty': '現在公開されている資料はありません。',
+                'docs.error': '資料一覧の読み込みに失敗しました。',
+                'docs.download': 'ダウンロード',
+                'docs.preview': 'プレビュー',
+                'docs.previewUnsupported': 'このファイル形式はブラウザ内で直接プレビューできません。',
+                'docs.openNewTab': '新しいタブで開く',
+                'docs.ctaTitle': '資料についてのご質問・ご相談はこちら',
+                'docs.ctaDesc': 'ご不明点や個別のお見積りについては、予約カレンダーまたはメールよりお気軽にご連絡ください。',
+                'docs.ctaBook': '予約カレンダーを見る',
+                'docs.ctaContact': 'メールで相談する',
+                'footer.areas': '対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域',
+                'footer.copy': '© 2026 地域DX支援室. All rights reserved.',
+                'mobile.home': '🏠 トップ',
+                'mobile.cases': '🏆 実績',
+                'mobile.cta': '無料相談'
+            },
+            zh: {
+                pageTitle: '资料下载 | 地区DX支援室',
+                brand: '地区DX支援室',
+                'nav.flow': '服务流程',
+                'nav.services': '服务内容',
+                'nav.pricing': '收费方案',
+                'nav.faq': '常见问题',
+                'nav.calendar': '预约日历',
+                'nav.cases': '合作案例',
+                'nav.documents': '资料',
+                'nav.cta': '免费咨询',
+                'notice.badge': '最新公告',
+                'notice.viewAll': '查看全部',
+                'notice.close': '关闭',
+                'notice.modalTitle': '最新公告',
+                'notice.loading': '正在加载公告...',
+                'notice.empty': '目前暂无最新公告。',
+                'notice.error': '公告加载失败。',
+                'docs.badge': '资料下载',
+                'docs.title': '公开资料列表',
+                'docs.subtitle': '可在线查看或下载服务介绍与企业DX化相关参考资料。',
+                'docs.loading': '正在加载资料列表...',
+                'docs.empty': '目前暂无公开资料。',
+                'docs.error': '资料列表加载失败。',
+                'docs.download': '下载资料',
+                'docs.preview': '预览',
+                'docs.previewUnsupported': '该文件格式暂不支持在页面内直接预览。',
+                'docs.openNewTab': '在新标签页打开',
+                'docs.ctaTitle': '对资料内容有任何疑问？欢迎咨询',
+                'docs.ctaDesc': '如需了解详情或定制报价，欢迎通过预约日历或邮件联系我们。',
+                'docs.ctaBook': '查看预约日历',
+                'docs.ctaContact': '邮件咨询',
+                'footer.areas': '服务地区：日本埼玉县富士见野市（上福冈）、富士见市、川越市、三芳町、志木市、朝霞市及埼玉县全域',
+                'footer.copy': '© 2026 地区DX支援室. All rights reserved.',
+                'mobile.home': '🏠 首页',
+                'mobile.cases': '🏆 案例',
+                'mobile.cta': '免费咨询'
+            },
+            en: {
+                pageTitle: 'Documents & Resources | Local DX Support',
+                brand: 'Local DX Support',
+                'nav.flow': 'How It Works',
+                'nav.services': 'Services',
+                'nav.pricing': 'Pricing',
+                'nav.faq': 'FAQ',
+                'nav.calendar': 'Booking',
+                'nav.cases': 'Case Studies',
+                'nav.documents': 'Documents',
+                'nav.cta': 'Free Consult',
+                'notice.badge': 'Notice',
+                'notice.viewAll': 'Read more',
+                'notice.close': 'Close',
+                'notice.modalTitle': 'Notice',
+                'notice.loading': 'Loading notice...',
+                'notice.empty': 'There are currently no new notices.',
+                'notice.error': 'Failed to load notice.',
+                'docs.badge': 'Documents & Resources',
+                'docs.title': 'Available Documents',
+                'docs.subtitle': 'View and download guides and service brochures for local business DX support.',
+                'docs.loading': 'Loading documents...',
+                'docs.empty': 'No documents are currently available.',
+                'docs.error': 'Failed to load documents.',
+                'docs.download': 'Download',
+                'docs.preview': 'Preview',
+                'docs.previewUnsupported': 'This file type cannot be previewed directly in the browser.',
+                'docs.openNewTab': 'Open in new tab',
+                'docs.ctaTitle': 'Have Questions About These Documents?',
+                'docs.ctaDesc': 'Feel free to book a consultation or email us for more details or a custom quote.',
+                'docs.ctaBook': 'View Booking Calendar',
+                'docs.ctaContact': 'Email Us',
+                'footer.areas': 'Service Areas: Fujimino, Fujimi, Kawagoe, Miyoshi, Shiki, Asaka, Niiza, Tokorozawa & Saitama Prefecture',
+                'footer.copy': '© 2026 Local DX Support. All rights reserved.',
+                'mobile.home': '🏠 Home',
+                'mobile.cases': '🏆 Cases',
+                'mobile.cta': 'Free Consult'
+            },
+            vi: {
+                pageTitle: 'Tài liệu và tài nguyên | Hỗ trợ DX địa phương',
+                brand: 'Hỗ trợ DX địa phương',
+                'nav.flow': 'Quy trình',
+                'nav.services': 'Dịch vụ',
+                'nav.pricing': 'Bảng giá',
+                'nav.faq': 'Câu hỏi thường gặp',
+                'nav.calendar': 'Lịch đặt hẹn',
+                'nav.cases': 'Dự án tiêu biểu',
+                'nav.documents': 'Tài liệu',
+                'nav.cta': 'Tư vấn miễn phí',
+                'notice.badge': 'Thông báo',
+                'notice.viewAll': 'Xem chi tiết',
+                'notice.close': 'Đóng',
+                'notice.modalTitle': 'Thông báo',
+                'notice.loading': 'Đang tải thông báo...',
+                'notice.empty': 'Hiện chưa có thông báo mới.',
+                'notice.error': 'Không thể tải thông báo.',
+                'docs.badge': 'Tài liệu và tải xuống',
+                'docs.title': 'Danh sách tài liệu',
+                'docs.subtitle': 'Xem và tải xuống tài liệu giới thiệu dịch vụ và hỗ trợ chuyển đổi số cho doanh nghiệp.',
+                'docs.loading': 'Đang tải danh sách tài liệu...',
+                'docs.empty': 'Hiện chưa có tài liệu công khai.',
+                'docs.error': 'Không thể tải danh sách tài liệu.',
+                'docs.download': 'Tải xuống',
+                'docs.preview': 'Xem trước',
+                'docs.previewUnsupported': 'Không thể xem trước định dạng tệp này trực tiếp trong trình duyệt.',
+                'docs.openNewTab': 'Mở trong tab mới',
+                'docs.ctaTitle': 'Cần hỏi thêm hoặc tư vấn về tài liệu?',
+                'docs.ctaDesc': 'Nếu cần thêm thông tin hoặc báo giá riêng, vui lòng đặt lịch tư vấn hoặc liên hệ qua email.',
+                'docs.ctaBook': 'Xem lịch đặt hẹn',
+                'docs.ctaContact': 'Liên hệ qua email',
+                'footer.areas': 'Khu vực hỗ trợ: Fujimino, Fujimi, Kawagoe, Miyoshi, Shiki, Asaka, Niiza, Tokorozawa và toàn tỉnh Saitama',
+                'footer.copy': '© 2026 Hỗ trợ DX địa phương. Bảo lưu mọi quyền.',
+                'mobile.home': '🏠 Trang chủ',
+                'mobile.cases': '🏆 Dự án',
+                'mobile.cta': 'Tư vấn miễn phí'
+            },
+            ko: {
+                pageTitle: '자료 및 다운로드 | 지역 DX 지원실',
+                brand: '지역 DX 지원실',
+                'nav.flow': '이용 절차',
+                'nav.services': '서비스',
+                'nav.pricing': '요금 안내',
+                'nav.faq': '자주 묻는 질문',
+                'nav.calendar': '예약 캘린더',
+                'nav.cases': '제작 사례',
+                'nav.documents': '자료',
+                'nav.cta': '무료 상담',
+                'notice.badge': '공지사항',
+                'notice.viewAll': '자세히 보기',
+                'notice.close': '닫기',
+                'notice.modalTitle': '공지사항',
+                'notice.loading': '공지사항을 불러오는 중...',
+                'notice.empty': '현재 새로운 공지사항이 없습니다.',
+                'notice.error': '공지사항을 불러오지 못했습니다.',
+                'docs.badge': '자료・다운로드',
+                'docs.title': '자료 목록',
+                'docs.subtitle': '서비스 안내와 기업 DX 지원 관련 자료를 확인하고 다운로드하실 수 있습니다.',
+                'docs.loading': '자료 목록을 불러오는 중...',
+                'docs.empty': '현재 공개된 자료가 없습니다.',
+                'docs.error': '자료 목록을 불러오지 못했습니다.',
+                'docs.download': '다운로드',
+                'docs.preview': '미리보기',
+                'docs.previewUnsupported': '이 파일 형식은 브라우저에서 바로 미리 볼 수 없습니다.',
+                'docs.openNewTab': '새 탭에서 열기',
+                'docs.ctaTitle': '자료에 관한 질문이나 상담은 여기로 문의해 주세요',
+                'docs.ctaDesc': '자세한 안내나 맞춤 견적이 필요하시면 예약 캘린더 또는 이메일로 편하게 연락해 주세요.',
+                'docs.ctaBook': '예약 캘린더 보기',
+                'docs.ctaContact': '이메일 문의',
+                'footer.areas': '지원 지역: 사이타마현 후지미노시(가미후쿠오카), 후지미시, 가와고에시, 미요시초, 시키시, 아사카시, 니자시, 도코로자와시 및 사이타마현 전역',
+                'footer.copy': '© 2026 지역 DX 지원실. All rights reserved.',
+                'mobile.home': '🏠 홈',
+                'mobile.cases': '🏆 사례',
+                'mobile.cta': '무료 상담'
+            }
+        };
+
+        let currentLang = localStorage.getItem('dx_lang') || 'ja';
+        if (!translations[currentLang]) currentLang = 'ja';
+        let noticeState = 'loading';
+        let fullNoticeText = '';
+        let docsState = 'loading'; // 'loading' | 'loaded' | 'empty' | 'error'
+        let docsData = [];
+
+        function updateNoticeDisplay() {
+            const t1 = document.getElementById('noticeMarqueeText1');
+            const t2 = document.getElementById('noticeMarqueeText2');
+            const modalBody = document.getElementById('noticeModalBody');
+            if (!t1 || !t2 || !modalBody) return;
+
+            if (noticeState === 'loaded') {
+                const singleLine = fullNoticeText.replace(/\s+/g, ' ').trim();
+                t1.textContent = singleLine;
+                t2.textContent = singleLine;
+                modalBody.textContent = fullNoticeText;
+            } else {
+                const key = noticeState === 'empty' ? 'notice.empty' : (noticeState === 'error' ? 'notice.error' : 'notice.loading');
+                const msg = translations[currentLang][key];
+                t1.textContent = msg;
+                t2.textContent = msg;
+                modalBody.textContent = msg;
+            }
+        }
+
+        function closeNoticeBanner(event) {
+            if (event) event.stopPropagation();
+            const banner = document.getElementById('noticeBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function openNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleLangMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('langMenu');
+            const trigger = document.getElementById('langTriggerBtn');
+            if (!menu || !trigger) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function closeLangMenu() {
+            const menu = document.getElementById('langMenu');
+            const trigger = document.getElementById('langTriggerBtn');
+            if (menu) menu.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('langDropdownWrap');
+            if (wrap && !wrap.contains(e.target)) closeLangMenu();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeNoticeModal();
+                closeDocPreview();
+                closeLangMenu();
+            }
+        });
+
+        function openDocPreview(doc) {
+            const modal = document.getElementById('docPreviewModal');
+            const titleEl = document.getElementById('docPreviewTitle');
+            const fileEl = document.getElementById('docPreviewFileName');
+            const dlBtn = document.getElementById('docPreviewDownloadBtn');
+            const bodyEl = document.getElementById('docPreviewBody');
+            if (!modal || !titleEl || !fileEl || !dlBtn || !bodyEl) return;
+
+            const dict = translations[currentLang];
+            const downloadHref = `https://rv.fujimino.fyi/api/public/group-activities/44/documents/${encodeURIComponent(doc.id)}/file`;
+            const previewUrl = doc.fileUrl || downloadHref;
+            const type = getFileTypeLabel(doc);
+
+            titleEl.textContent = doc.title || doc.originalName || `Document #${doc.id}`;
+            fileEl.textContent = doc.originalName || '';
+            dlBtn.href = downloadHref;
+            dlBtn.textContent = `⬇ ${dict['docs.download']}`;
+
+            bodyEl.innerHTML = '';
+            if (type === 'IMAGE') {
+                const img = document.createElement('img');
+                img.src = previewUrl;
+                img.alt = doc.title || doc.originalName || '';
+                img.className = 'max-w-full max-h-full object-contain rounded-lg shadow-sm bg-white';
+                bodyEl.appendChild(img);
+            } else if (type === 'PDF') {
+                const iframe = document.createElement('iframe');
+                iframe.src = previewUrl;
+                iframe.title = doc.title || 'PDF Preview';
+                iframe.className = 'w-full h-full rounded-lg bg-white border border-slate-200';
+                bodyEl.appendChild(iframe);
+            } else if ((type === 'WORD' || type === 'EXCEL' || type === 'PPT') && previewUrl.startsWith('http')) {
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://docs.google.com/gview?url=${encodeURIComponent(previewUrl)}&embedded=true`;
+                iframe.title = doc.title || 'Document Preview';
+                iframe.className = 'w-full h-full rounded-lg bg-white border border-slate-200';
+                bodyEl.appendChild(iframe);
+            } else {
+                const box = document.createElement('div');
+                box.className = 'bg-white p-8 rounded-2xl border border-slate-200 text-center max-w-md space-y-4';
+                const msg = document.createElement('p');
+                msg.className = 'text-sm text-slate-600';
+                msg.textContent = dict['docs.previewUnsupported'];
+                const openBtn = document.createElement('a');
+                openBtn.href = previewUrl;
+                openBtn.target = '_blank';
+                openBtn.rel = 'noopener noreferrer';
+                openBtn.className = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors';
+                openBtn.textContent = `${dict['docs.openNewTab']} ↗`;
+                box.appendChild(msg);
+                box.appendChild(openBtn);
+                bodyEl.appendChild(box);
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDocPreview() {
+            const modal = document.getElementById('docPreviewModal');
+            const bodyEl = document.getElementById('docPreviewBody');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            if (bodyEl) bodyEl.innerHTML = '';
+        }
+
+        function getFileTypeLabel(doc) {
+            const name = (doc.originalName || '').toLowerCase();
+            const mime = (doc.mimeType || '').toLowerCase();
+            if (mime.includes('pdf') || name.endsWith('.pdf')) return 'PDF';
+            if (mime.includes('word') || name.endsWith('.doc') || name.endsWith('.docx')) return 'WORD';
+            if (mime.includes('sheet') || mime.includes('excel') || name.endsWith('.xls') || name.endsWith('.xlsx')) return 'EXCEL';
+            if (mime.includes('presentation') || name.endsWith('.ppt') || name.endsWith('.pptx')) return 'PPT';
+            if (mime.startsWith('image/')) return 'IMAGE';
+            const ext = name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE';
+            return ext.slice(0, 6);
+        }
+
+        function renderDocuments() {
+            const listEl = document.getElementById('documentsList');
+            if (!listEl) return;
+            const dict = translations[currentLang];
+
+            if (docsState === 'loading') {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-10 flex flex-col items-center justify-center gap-3 text-sm text-slate-400">
+                        <div class="w-7 h-7 rounded-full border-2 border-slate-200 border-t-blue-600 animate-spin"></div>
+                        <span>${dict['docs.loading']}</span>
+                    </div>`;
+                return;
+            }
+
+            if (docsState === 'error') {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl border border-rose-200 p-10 text-center text-sm text-rose-500">${dict['docs.error']}</div>`;
+                return;
+            }
+
+            if (docsState === 'empty' || docsData.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl border border-slate-200 p-12 text-center text-sm text-slate-500">${dict['docs.empty']}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            for (const doc of docsData) {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover-card flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+                const info = document.createElement('div');
+                info.className = 'min-w-0 space-y-1.5';
+
+                const top = document.createElement('div');
+                top.className = 'flex flex-wrap items-center gap-2';
+
+                const typeBadge = document.createElement('span');
+                typeBadge.className = 'px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-bold';
+                typeBadge.textContent = getFileTypeLabel(doc);
+
+                const titleEl = document.createElement('h2');
+                titleEl.className = 'text-base sm:text-lg font-bold text-slate-900';
+                titleEl.textContent = doc.title || doc.originalName || `Document #${doc.id}`;
+
+                top.appendChild(typeBadge);
+                top.appendChild(titleEl);
+                info.appendChild(top);
+
+                if (doc.description) {
+                    const descEl = document.createElement('p');
+                    descEl.className = 'text-xs sm:text-sm text-slate-600 leading-relaxed';
+                    descEl.textContent = doc.description;
+                    info.appendChild(descEl);
+                }
+
+                if (doc.originalName) {
+                    const fileEl = document.createElement('p');
+                    fileEl.className = 'text-xs font-mono text-slate-400 truncate';
+                    fileEl.textContent = doc.originalName;
+                    info.appendChild(fileEl);
+                }
+
+                const actions = document.createElement('div');
+                actions.className = 'flex items-center gap-2 shrink-0';
+
+                const previewBtn = document.createElement('button');
+                previewBtn.type = 'button';
+                previewBtn.onclick = () => openDocPreview(doc);
+                previewBtn.className = 'inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs sm:text-sm font-bold transition-all border border-slate-200';
+                previewBtn.textContent = `👁 ${dict['docs.preview']}`;
+                actions.appendChild(previewBtn);
+
+                const downloadHref = `https://rv.fujimino.fyi/api/public/group-activities/44/documents/${encodeURIComponent(doc.id)}/file`;
+                const dlBtn = document.createElement('a');
+                dlBtn.href = downloadHref;
+                dlBtn.target = '_blank';
+                dlBtn.rel = 'noopener noreferrer';
+                dlBtn.className = 'inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-bold transition-all shadow-sm';
+                dlBtn.textContent = `⬇ ${dict['docs.download']}`;
+                actions.appendChild(dlBtn);
+
+                card.appendChild(info);
+                card.appendChild(actions);
+                listEl.appendChild(card);
+            }
+        }
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('dx_lang', lang);
+
+            const dict = translations[lang];
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+            });
+
+            updateNoticeDisplay();
+            renderDocuments();
+
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang-btn') === lang;
+                btn.classList.toggle('bg-blue-50', isActive);
+                btn.classList.toggle('text-blue-700', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('text-slate-700', !isActive);
+                if (isActive) {
+                    const svg = btn.querySelector('svg');
+                    const flagIcon = document.getElementById('currentFlagIcon');
+                    if (svg && flagIcon) {
+                        flagIcon.innerHTML = svg.outerHTML;
+                    }
+                }
+            });
+
+            closeLangMenu();
+        }
+
+        async function loadNotice() {
+            const banner = document.getElementById('noticeBanner');
+            try {
+                const res = await fetch('https://rv.fujimino.fyi/api/public/group-activities/44/notice');
+                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                const data = await res.json();
+                const noticeText = typeof data.notice === 'string' ? data.notice.trim() : '';
+
+                if (noticeText) {
+                    noticeState = 'loaded';
+                    fullNoticeText = noticeText;
+                    updateNoticeDisplay();
+                } else {
+                    noticeState = 'empty';
+                    updateNoticeDisplay();
+                    if (banner) banner.classList.add('hidden');
+                }
+            } catch (err) {
+                console.error('お知らせの取得に失敗しました:', err);
+                noticeState = 'error';
+                updateNoticeDisplay();
+            }
+        }
+
+        async function loadDocuments() {
+            docsState = 'loading';
+            renderDocuments();
+            try {
+                const res = await fetch('https://rv.fujimino.fyi/api/public/group-activities/44/documents');
+                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                const data = await res.json();
+                docsData = Array.isArray(data.documents) ? data.documents : [];
+                docsState = docsData.length > 0 ? 'loaded' : 'empty';
+                renderDocuments();
+            } catch (err) {
+                console.error('資料一覧の取得に失敗しました:', err);
+                docsState = 'error';
+                renderDocuments();
+            }
+        }
+
+        function hidePageLoader() {
+            const loader = document.getElementById('pageLoader');
+            if (loader) loader.classList.add('is-hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(currentLang);
+            const loaderText = document.getElementById('pageLoaderText');
+            if (loaderText) {
+                loaderText.textContent = currentLang === 'zh' ? '正在加载数据...' : (currentLang === 'en' ? 'Loading...' : (currentLang === 'vi' ? 'Đang tải...' : (currentLang === 'ko' ? '불러오는 중...' : '読み込み中...')));
+            }
+            const safetyTimer = setTimeout(hidePageLoader, 3000);
+            Promise.allSettled([loadNotice(), loadDocuments()]).finally(() => {
+                clearTimeout(safetyTimer);
+                hidePageLoader();
+            });
+        });
+    </script>
+</body>
+
+</html>

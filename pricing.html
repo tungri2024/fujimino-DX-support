@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室</title>
+    <meta name="description"
+        content="ふじみ野市の店舗・会社向けホームページ制作料金。独自ドメイン管理込み月額100円〜の1ページプランと、複数ページ・予約導線などの個別見積もりプランをご案内します。料金はページ数や機能に応じて事前にお見積もりします。">
+    <meta name="robots" content="index, follow">
+    <meta name="geo.region" content="JP-11">
+    <meta name="geo.placename" content="ふじみ野市, 埼玉県">
+    <link rel="canonical" href="https://fujimino.fyi/pricing.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="地域DX支援室">
+    <meta property="og:title" content="ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室">
+    <meta property="og:description" content="ふじみ野市の店舗・会社向けホームページ制作料金。月額100円〜のプランと個別見積もりをご案内します。料金は事前にお見積もりします。">
+    <meta property="og:url" content="https://fujimino.fyi/pricing.html">
+    <meta property="og:locale" content="ja_JP">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans JP -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans JP', 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+        }
+
+        @keyframes notice-marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .notice-marquee-track {
+            display: inline-flex;
+            width: max-content;
+            animation: notice-marquee 28s linear infinite;
+        }
+
+        .notice-marquee-wrap:hover .notice-marquee-track {
+            animation-play-state: paused;
+        }
+
+        #pageLoader {
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        #pageLoader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden pb-20 md:pb-0">
+
+    <!-- 初期ロードアニメーション -->
+    <div id="pageLoader" class="fixed inset-0 z-[100] bg-white/95 backdrop-blur-sm flex flex-col items-center justify-center gap-4">
+        <div class="relative w-14 h-14 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin"></div>
+            <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xs font-black tracking-tighter shadow-sm">DX</span>
+        </div>
+        <p id="pageLoaderText" class="text-xs sm:text-sm font-medium text-slate-500 animate-pulse">読み込み中...</p>
+    </div>
+
+    <!-- 固定トップエリア（お知らせバー＋ヘッダー） -->
+    <div class="sticky top-0 z-50">
+        <!-- お知らせスクロールバー -->
+        <div id="noticeBanner" class="bg-slate-900 text-white border-b border-slate-800">
+            <div class="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center gap-2.5 sm:gap-3">
+                <span data-i18n="notice.badge"
+                    class="shrink-0 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] sm:text-xs font-bold tracking-wide">
+                    お知らせ
+                </span>
+                <button type="button" onclick="openNoticeModal()"
+                    class="flex-1 min-w-0 overflow-hidden text-left cursor-pointer notice-marquee-wrap focus:outline-none">
+                    <div id="noticeMarqueeTrack" class="notice-marquee-track text-xs sm:text-sm text-slate-100">
+                        <span id="noticeMarqueeText1" class="pr-12 whitespace-nowrap">お知らせを読み込み中...</span>
+                        <span id="noticeMarqueeText2" class="pr-12 whitespace-nowrap" aria-hidden="true">お知らせを読み込み中...</span>
+                    </div>
+                </button>
+                <button type="button" onclick="openNoticeModal()" data-i18n="notice.viewAll"
+                    class="hidden sm:inline-flex shrink-0 px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/20 text-sky-300 text-xs font-medium transition-colors">
+                    詳細を見る
+                </button>
+                <button type="button" onclick="closeNoticeBanner(event)" data-i18n-aria="notice.close" aria-label="閉じる"
+                    class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10 transition-colors text-base leading-none">
+                    ×
+                </button>
+            </div>
+        </div>
+
+        <!-- ヘッダーナビゲーション -->
+        <header class="bg-white/95 backdrop-blur-md border-b border-slate-200">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2">
+                <a href="index.html" class="flex items-center gap-2 font-bold text-base sm:text-lg text-slate-900 shrink-0">
+                    <span
+                        class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center text-xs sm:text-sm font-black tracking-tighter">DX</span>
+                    <span data-i18n="brand">地域DX支援室</span>
+                </a>
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-slate-600">
+                    <a href="pricing.html" data-i18n="nav.pricing" class="text-blue-600 font-bold">料金プラン</a>
+                    <a href="cases.html" data-i18n="nav.cases" class="hover:text-blue-600 transition-colors">制作実績</a>
+                    <a href="documents.html" data-i18n="nav.documents" class="hover:text-blue-600 transition-colors">資料</a>
+                </nav>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- 言語切り替え（国旗ドロップダウン） -->
+                    <div class="relative" id="langDropdownWrap">
+                        <button type="button" onclick="toggleLangMenu(event)" id="langTriggerBtn"
+                            aria-haspopup="true" aria-expanded="false" aria-label="Language"
+                            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition-colors">
+                            <span id="currentFlagIcon" class="flex items-center">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <circle cx="12" cy="8" r="4.5" fill="#bc002d" />
+                                </svg>
+                            </span>
+                            <svg class="w-3 h-3 text-slate-500" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <div id="langMenu"
+                            class="hidden absolute right-0 mt-2 w-36 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50">
+                            <button type="button" onclick="setLanguage('ja')" data-lang-btn="ja"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <circle cx="12" cy="8" r="4.5" fill="#bc002d" />
+                                </svg>
+                                <span>日本語</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('zh')" data-lang-btn="zh"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#de2910" />
+                                    <polygon points="4.5,1.8 5.2,3.9 7.4,3.9 5.6,5.2 6.3,7.3 4.5,6 2.7,7.3 3.4,5.2 1.6,3.9 3.8,3.9" fill="#ffde00" />
+                                    <circle cx="9" cy="2.2" r="0.6" fill="#ffde00" />
+                                    <circle cx="10.4" cy="3.8" r="0.6" fill="#ffde00" />
+                                    <circle cx="10.4" cy="5.8" r="0.6" fill="#ffde00" />
+                                    <circle cx="9" cy="7.3" r="0.6" fill="#ffde00" />
+                                </svg>
+                                <span>中文</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('en')" data-lang-btn="en"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#ffffff" />
+                                    <rect y="0" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="2.46" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="4.92" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="7.38" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="9.84" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="12.3" width="24" height="1.23" fill="#b22234" />
+                                    <rect y="14.77" width="24" height="1.23" fill="#b22234" />
+                                    <rect width="10.5" height="8.6" fill="#3c3b6e" />
+                                    <circle cx="2.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="5.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="8.2" cy="2" r="0.5" fill="#ffffff" />
+                                    <circle cx="3.7" cy="4.3" r="0.5" fill="#ffffff" />
+                                    <circle cx="6.7" cy="4.3" r="0.5" fill="#ffffff" />
+                                    <circle cx="2.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                    <circle cx="5.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                    <circle cx="8.2" cy="6.6" r="0.5" fill="#ffffff" />
+                                </svg>
+                                <span>English</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('vi')" data-lang-btn="vi"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#da251d" />
+                                    <polygon points="12,3 13.2,7 17.4,7 14,9.4 15.3,13 12,10.8 8.7,13 10,9.4 6.6,7 10.8,7" fill="#ff0" />
+                                </svg>
+                                <span>Tiếng Việt</span>
+                            </button>
+                            <button type="button" onclick="setLanguage('ko')" data-lang-btn="ko"
+                                class="w-full px-3.5 py-2 text-left text-xs font-medium flex items-center gap-2.5 hover:bg-slate-50 transition-colors">
+                                <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 24 16" aria-hidden="true">
+                                    <rect width="24" height="16" fill="#fff" />
+                                    <path d="M12 4a4 4 0 0 1 0 8 2 2 0 0 0 0-4 2 2 0 0 1 0-4" fill="#cd2e3a" />
+                                    <path d="M12 12a4 4 0 0 1 0-8 2 2 0 0 0 0 4 2 2 0 0 1 0 4" fill="#0047a0" />
+                                    <g fill="#111">
+                                        <rect x="3" y="2.5" width="1" height="3.5" transform="rotate(-25 3 2.5)" />
+                                        <rect x="5" y="2.5" width="1" height="3.5" transform="rotate(-25 5 2.5)" />
+                                        <rect x="7" y="2.5" width="1" height="3.5" transform="rotate(-25 7 2.5)" />
+                                        <rect x="16" y="10" width="1" height="3.5" transform="rotate(-25 16 10)" />
+                                        <rect x="18" y="10" width="1" height="3.5" transform="rotate(-25 18 10)" />
+                                        <rect x="20" y="10" width="1" height="3.5" transform="rotate(-25 20 10)" />
+                                    </g>
+                                </svg>
+                                <span>한국어</span>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="index.html#contact" data-i18n="nav.cta"
+                        class="px-3.5 sm:px-5 py-2 rounded-full bg-blue-600 text-white text-xs sm:text-sm font-bold hover:bg-blue-700 active:scale-95 transition-all shadow-sm">
+                        無料相談
+                    </a>
+                </div>
+            </div>
+        </header>
+    </div>
+
+    <!-- お知らせ全文モーダル -->
+    <div id="noticeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+        onclick="if (event.target === this) closeNoticeModal()">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <div class="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                    <h2 data-i18n="notice.modalTitle" class="text-lg font-bold text-slate-900">お知らせ</h2>
+                </div>
+                <button type="button" onclick="closeNoticeModal()" data-i18n-aria="notice.close" aria-label="閉じる"
+                    class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors text-xl leading-none">
+                    ×
+                </button>
+            </div>
+            <div id="noticeModalBody"
+                class="text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line max-h-[60vh] overflow-y-auto">
+                お知らせを読み込み中...
+            </div>
+            <div class="mt-6 flex justify-end">
+                <button type="button" onclick="closeNoticeModal()" data-i18n="notice.close"
+                    class="px-5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition-colors">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ヒーローセクション -->
+    <section class="hero-gradient text-white py-12 sm:py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <span data-i18n="pricing.badge"
+                class="inline-block px-3.5 py-1 rounded-full bg-white/10 border border-white/20 text-sky-200 text-xs font-bold mb-4">
+                明朗会計・地域応援価格
+            </span>
+            <h1 data-i18n="pricing.title" class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+                ふじみ野市のホームページ制作料金
+            </h1>
+            <p data-i18n="pricing.subtitle" class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed">
+                名刺代わりのシンプルな1ページから、本格的な集客サイトまで柔軟に対応します。
+            </p>
+        </div>
+    </section>
+
+    <!-- 料金プラン本体 -->
+    <main class="py-12 sm:py-20 px-4 max-w-5xl mx-auto space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <!-- 月額100円スタートプラン -->
+            <div
+                class="relative bg-white p-8 rounded-3xl border-2 border-blue-600 shadow-md flex flex-col justify-between">
+                <span data-i18n="pricing.lite.badge"
+                    class="absolute -top-3.5 left-8 px-4 py-1 rounded-full bg-blue-600 text-white text-xs font-bold tracking-wide">
+                    おすすめ・地域応援価格
+                </span>
+                <div>
+                    <h2 data-i18n="pricing.lite.title" class="text-xl font-bold text-slate-900 mb-2">スタート応援プラン（Lite）</h2>
+                    <p data-i18n="pricing.lite.subtitle" class="text-slate-500 text-sm mb-6">個人事業主様・飲食店・小規模店舗様に最適</p>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span data-i18n="pricing.lite.prefix" class="text-sm font-bold text-slate-600">月額</span>
+                        <span class="text-5xl font-extrabold text-blue-600">100</span>
+                        <span data-i18n="pricing.lite.suffix" class="text-slate-600 font-bold">円〜（税込）</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-500 font-bold">✓</span> <span data-i18n="pricing.lite.f1">独自ドメイン維持・管理費込み</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-500 font-bold">✓</span> <span data-i18n="pricing.lite.f2">1ページ完結型の紹介サイト（スマホ対応）</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-500 font-bold">✓</span> <span data-i18n="pricing.lite.f3">サーバー管理・常時SSL（HTTPS）対応</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-emerald-500 font-bold">✓</span> <span data-i18n="pricing.lite.f4">Googleマップ・連絡先・営業時間掲載</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="index.html#calendar" data-i18n="pricing.lite.cta"
+                    class="w-full py-3.5 rounded-xl bg-blue-600 text-white text-center font-bold hover:bg-blue-700 transition-colors">
+                    このプランについて相談する
+                </a>
+            </div>
+
+            <!-- カスタムプラン -->
+            <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between">
+                <div>
+                    <h2 data-i18n="pricing.custom.title" class="text-xl font-bold text-slate-900 mb-2">標準DX・保守プラン（Custom）</h2>
+                    <p data-i18n="pricing.custom.subtitle" class="text-slate-500 text-sm mb-6">複数ページ・予約導線・定期更新が必要な企業様向け</p>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span data-i18n="pricing.custom.price" class="text-3xl font-bold text-slate-900">個別お見積り</span>
+                        <span data-i18n="pricing.custom.priceNote" class="text-slate-500 text-sm ml-1">（ご相談無料）</span>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-blue-500 font-bold">✓</span> <span data-i18n="pricing.custom.f1">スタート応援プランの全内容を含む</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-blue-500 font-bold">✓</span> <span data-i18n="pricing.custom.f2">複数ページ制作（会社概要・サービス・お知らせ等）</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-blue-500 font-bold">✓</span> <span data-i18n="pricing.custom.f3">定期的なテキスト・画像更新代行</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="text-blue-500 font-bold">✓</span> <span data-i18n="pricing.custom.f4">お問い合わせフォーム設置・基本SEO対策</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="index.html#contact" data-i18n="pricing.custom.cta"
+                    class="w-full py-3.5 rounded-xl bg-slate-100 text-slate-800 text-center font-bold hover:bg-slate-200 transition-colors">
+                    見積り・相談を依頼する
+                </a>
+            </div>
+        </div>
+
+        <!-- 料金変動の補足 -->
+        <p data-i18n-html="pricing.note"
+            class="text-center text-xs sm:text-sm text-slate-600 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            ※ 月額100円〜はスタート応援プランの最低料金です。月額費用は<strong>「ウェブサイトの複雑さ（ページ数・機能）」</strong>および<strong>「アクセス・データ通信量」</strong>に応じて変動するため、必ず事前にお見積もりをご提示します。
+        </p>
+
+        <!-- 先着特典カード -->
+        <section class="bg-slate-900 text-white rounded-3xl p-8 sm:p-12 text-center shadow-xl">
+            <h2 data-i18n="pricing.trialTitle" class="text-xl sm:text-2xl font-bold mb-3">
+                先着限定：初期制作費無料＆2ヶ月無料お試し実施中
+            </h2>
+            <p data-i18n="pricing.trialDesc" class="text-sm sm:text-base text-slate-300 max-w-xl mx-auto mb-6">
+                まずは2ヶ月間じっくり効果をご確認いただき、ご納得いただけた場合のみ月額契約へ移行します。無理な営業は一切ございません。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="index.html#calendar" data-i18n="pricing.trialBook"
+                    class="w-full sm:w-auto px-7 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-colors">
+                    予約カレンダーを見る
+                </a>
+                <a href="index.html#contact" data-i18n="pricing.trialContact"
+                    class="w-full sm:w-auto px-7 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-medium text-sm transition-colors">
+                    メールで相談する
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="py-8 px-4 text-center text-slate-500 text-xs bg-slate-950 border-t border-slate-800 space-y-2">
+        <p data-i18n="footer.areas" class="text-slate-400">
+            対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域
+        </p>
+        <p data-i18n="footer.copy">© 2026 地域DX支援室. All rights reserved.</p>
+    </footer>
+
+    <!-- スマホ専用：下部固定アクションバー -->
+    <div
+        class="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 py-2.5 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <div class="flex items-center gap-2 max-w-md mx-auto">
+            <a href="index.html" data-i18n="mobile.home"
+                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
+                🏠 トップ
+            </a>
+            <a href="cases.html" data-i18n="mobile.cases"
+                class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-800 text-center text-xs font-bold active:scale-95 transition-transform border border-slate-200">
+                🏆 実績
+            </a>
+            <a href="index.html#contact" data-i18n="mobile.cta"
+                class="flex-[1.3] py-2.5 rounded-xl bg-blue-600 text-white text-center text-xs font-bold shadow-sm active:scale-95 transition-transform">
+                無料相談
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ja: {
+                pageTitle: 'ふじみ野市のホームページ制作料金｜月額100円〜 地域DX支援室',
+                brand: '地域DX支援室',
+                'nav.pricing': '料金プラン',
+                'nav.cases': '制作実績',
+                'nav.documents': '資料',
+                'nav.cta': '無料相談',
+                'notice.badge': 'お知らせ',
+                'notice.viewAll': '詳細を見る',
+                'notice.close': '閉じる',
+                'notice.modalTitle': 'お知らせ',
+                'notice.loading': 'お知らせを読み込み中...',
+                'notice.empty': '現在、新しいお知らせはありません。',
+                'notice.error': 'お知らせの読み込みに失敗しました。',
+                'pricing.badge': '明朗会計・地域応援価格',
+                'pricing.title': 'ふじみ野市のホームページ制作料金',
+                'pricing.subtitle': '名刺代わりのシンプルな1ページから、本格的な集客サイトまで柔軟に対応します。',
+                'pricing.lite.badge': 'おすすめ・地域応援価格',
+                'pricing.lite.title': 'スタート応援プラン（Lite）',
+                'pricing.lite.subtitle': '個人事業主様・飲食店・小規模店舗様に最適',
+                'pricing.lite.prefix': '月額',
+                'pricing.lite.suffix': '円〜（税込）',
+                'pricing.lite.f1': '独自ドメイン維持・管理費込み',
+                'pricing.lite.f2': '1ページ完結型の紹介サイト（スマホ対応）',
+                'pricing.lite.f3': 'サーバー管理・常時SSL（HTTPS）対応',
+                'pricing.lite.f4': 'Googleマップ・連絡先・営業時間掲載',
+                'pricing.lite.cta': 'このプランについて相談する',
+                'pricing.custom.title': '標準DX・保守プラン（Custom）',
+                'pricing.custom.subtitle': '複数ページ・予約導線・定期更新が必要な企業様向け',
+                'pricing.custom.price': '個別お見積り',
+                'pricing.custom.priceNote': '（ご相談無料）',
+                'pricing.custom.f1': 'スタート応援プランの全内容を含む',
+                'pricing.custom.f2': '複数ページ制作（会社概要・サービス・お知らせ等）',
+                'pricing.custom.f3': '定期的なテキスト・画像更新代行',
+                'pricing.custom.f4': 'お問い合わせフォーム設置・基本SEO対策',
+                'pricing.custom.cta': '見積り・相談を依頼する',
+                'pricing.note': '※ 月額100円〜はスタート応援プランの最低料金です。月額費用は<strong>「ウェブサイトの複雑さ（ページ数・機能）」</strong>および<strong>「アクセス・データ通信量」</strong>に応じて変動するため、必ず事前にお見積もりをご提示します。',
+                'pricing.trialTitle': '先着限定：初期制作費無料＆2ヶ月無料お試し実施中',
+                'pricing.trialDesc': 'まずは2ヶ月間じっくり効果をご確認いただき、ご納得いただけた場合のみ月額契約へ移行します。無理な営業は一切ございません。',
+                'pricing.trialBook': '予約カレンダーを見る',
+                'pricing.trialContact': 'メールで相談する',
+                'footer.areas': '対応エリア：埼玉県ふじみ野市（上福岡）・富士見市・川越市・三芳町・志木市・朝霞市・新座市・所沢市ほか埼玉県全域',
+                'footer.copy': '© 2026 地域DX支援室. All rights reserved.',
+                'mobile.home': '🏠 トップ',
+                'mobile.cases': '🏆 実績',
+                'mobile.cta': '無料相談'
+            },
+            zh: {
+                pageTitle: '收费方案 | 地区DX支援室',
+                brand: '地区DX支援室',
+                'nav.pricing': '收费方案',
+                'nav.cases': '合作案例',
+                'nav.documents': '资料',
+                'nav.cta': '免费咨询',
+                'notice.badge': '最新公告',
+                'notice.viewAll': '查看全部',
+                'notice.close': '关闭',
+                'notice.modalTitle': '最新公告',
+                'notice.loading': '正在加载公告...',
+                'notice.empty': '目前暂无最新公告。',
+                'notice.error': '公告加载失败。',
+                'pricing.badge': '价格透明・地区助力价',
+                'pricing.title': '清晰透明的收费方案',
+                'pricing.subtitle': '从名片式的简洁单页网站到专业的引流官网，均可灵活定制。',
+                'pricing.lite.badge': '推荐・地区助力价',
+                'pricing.lite.title': '起步助力方案（Lite）',
+                'pricing.lite.subtitle': '最适合个体经营者、餐饮店及小型店铺',
+                'pricing.lite.prefix': '月费',
+                'pricing.lite.suffix': '日元起（含税）',
+                'pricing.lite.f1': '包含独立域名维护与管理费',
+                'pricing.lite.f2': '单页式介绍网站（支持手机端）',
+                'pricing.lite.f3': '服务器管理与全站SSL（HTTPS）加密',
+                'pricing.lite.f4': 'Google地图、联系方式与营业时间展示',
+                'pricing.lite.cta': '咨询此方案',
+                'pricing.custom.title': '标准DX・运维方案（Custom）',
+                'pricing.custom.subtitle': '适合需要多页面、预约入口或定期更新的企业',
+                'pricing.custom.price': '单独报价',
+                'pricing.custom.priceNote': '（免费咨询）',
+                'pricing.custom.f1': '包含起步助力方案的全部内容',
+                'pricing.custom.f2': '多页面制作（公司简介・服务・公告等）',
+                'pricing.custom.f3': '定期文字与图片代更新服务',
+                'pricing.custom.f4': '联系表单设置与基础SEO优化',
+                'pricing.custom.cta': '申请报价・咨询',
+                'pricing.note': '※ 月费将根据<strong>「网站复杂度（页数・功能）」</strong>及<strong>「访问与数据流量」</strong>有所浮动，动工前必先提供明确报价。',
+                'pricing.trialTitle': '先到名额限定：免初期制作费＆免费试用2个月',
+                'pricing.trialDesc': '试用2个月后，仅在您对效果和使用体验满意时才转为月费合约，绝无强行推销。',
+                'pricing.trialBook': '查看预约日历',
+                'pricing.trialContact': '邮件咨询',
+                'footer.areas': '服务地区：日本埼玉县富士见野市（上福冈）、富士见市、川越市、三芳町、志木市、朝霞市及埼玉县全域',
+                'footer.copy': '© 2026 地区DX支援室. All rights reserved.',
+                'mobile.home': '🏠 首页',
+                'mobile.cases': '🏆 案例',
+                'mobile.cta': '免费咨询'
+            },
+            en: {
+                pageTitle: 'Pricing | Local DX Support',
+                brand: 'Local DX Support',
+                'nav.pricing': 'Pricing',
+                'nav.cases': 'Case Studies',
+                'nav.documents': 'Documents',
+                'nav.cta': 'Free Consult',
+                'notice.badge': 'Notice',
+                'notice.viewAll': 'Read more',
+                'notice.close': 'Close',
+                'notice.modalTitle': 'Notice',
+                'notice.loading': 'Loading notice...',
+                'notice.empty': 'There are currently no new notices.',
+                'notice.error': 'Failed to load notice.',
+                'pricing.badge': 'Transparent Local Pricing',
+                'pricing.title': 'Simple Pricing Plans',
+                'pricing.subtitle': 'From a clean one-page digital business card to a full multi-page site for growing your business.',
+                'pricing.lite.badge': 'Recommended · Local Support',
+                'pricing.lite.title': 'Starter Support Plan (Lite)',
+                'pricing.lite.subtitle': 'Ideal for sole proprietors, restaurants & local shops',
+                'pricing.lite.prefix': 'From ¥',
+                'pricing.lite.suffix': '/mo (tax incl.)',
+                'pricing.lite.f1': 'Custom domain renewal & management included',
+                'pricing.lite.f2': 'Single-page intro website (mobile-ready)',
+                'pricing.lite.f3': 'Server hosting & always-on SSL (HTTPS)',
+                'pricing.lite.f4': 'Google Maps, contact info & business hours',
+                'pricing.lite.cta': 'Inquire About This Plan',
+                'pricing.custom.title': 'Standard DX & Care Plan (Custom)',
+                'pricing.custom.subtitle': 'For businesses needing multiple pages, booking links & regular updates',
+                'pricing.custom.price': 'Custom Quote',
+                'pricing.custom.priceNote': '(Free Consultation)',
+                'pricing.custom.f1': 'Includes everything in the Starter Plan',
+                'pricing.custom.f2': 'Multi-page site (About, Services, News, etc.)',
+                'pricing.custom.f3': 'Regular text & photo update service',
+                'pricing.custom.f4': 'Contact form setup & basic SEO',
+                'pricing.custom.cta': 'Request a Quote',
+                'pricing.note': '※ Monthly fees vary depending on <strong>website complexity (pages & features)</strong> and <strong>traffic/data volume</strong>. We always provide a clear estimate in advance.',
+                'pricing.trialTitle': 'Limited Offer: Free Setup & 2-Month Free Trial',
+                'pricing.trialDesc': 'Try your website for 2 months first—you only move to a monthly plan if you are satisfied with the results.',
+                'pricing.trialBook': 'View Booking Calendar',
+                'pricing.trialContact': 'Email Us',
+                'footer.areas': 'Service Areas: Fujimino, Fujimi, Kawagoe, Miyoshi, Shiki, Asaka, Niiza, Tokorozawa & Saitama Prefecture',
+                'footer.copy': '© 2026 Local DX Support. All rights reserved.',
+                'mobile.home': '🏠 Home',
+                'mobile.cases': '🏆 Cases',
+                'mobile.cta': 'Free Consult'
+            },
+            vi: {
+                pageTitle: 'Bảng giá | Hỗ trợ DX địa phương',
+                brand: 'Hỗ trợ DX địa phương',
+                'nav.pricing': 'Bảng giá',
+                'nav.cases': 'Dự án tiêu biểu',
+                'nav.documents': 'Tài liệu',
+                'nav.cta': 'Tư vấn miễn phí',
+                'notice.badge': 'Thông báo',
+                'notice.viewAll': 'Xem chi tiết',
+                'notice.close': 'Đóng',
+                'notice.modalTitle': 'Thông báo',
+                'notice.loading': 'Đang tải thông báo...',
+                'notice.empty': 'Hiện chưa có thông báo mới.',
+                'notice.error': 'Không thể tải thông báo.',
+                'pricing.badge': 'Giá minh bạch・Hỗ trợ địa phương',
+                'pricing.title': 'Bảng giá rõ ràng, dễ hiểu',
+                'pricing.subtitle': 'Linh hoạt từ website một trang đơn giản như danh thiếp đến website nhiều trang chuyên nghiệp.',
+                'pricing.lite.badge': 'Đề xuất · Giá hỗ trợ địa phương',
+                'pricing.lite.title': 'Gói khởi đầu (Lite)',
+                'pricing.lite.subtitle': 'Phù hợp với hộ kinh doanh, nhà hàng và cửa hàng nhỏ',
+                'pricing.lite.prefix': 'Từ',
+                'pricing.lite.suffix': 'yên/tháng (đã gồm thuế)',
+                'pricing.lite.f1': 'Đã gồm phí duy trì và quản lý tên miền riêng',
+                'pricing.lite.f2': 'Website giới thiệu một trang, tương thích điện thoại',
+                'pricing.lite.f3': 'Quản lý máy chủ và SSL (HTTPS)',
+                'pricing.lite.f4': 'Google Maps, thông tin liên hệ và giờ mở cửa',
+                'pricing.lite.cta': 'Tư vấn về gói này',
+                'pricing.custom.title': 'Gói DX và bảo trì tiêu chuẩn (Custom)',
+                'pricing.custom.subtitle': 'Dành cho doanh nghiệp cần nhiều trang, đặt chỗ hoặc cập nhật định kỳ',
+                'pricing.custom.price': 'Báo giá riêng',
+                'pricing.custom.priceNote': '(Tư vấn miễn phí)',
+                'pricing.custom.f1': 'Bao gồm toàn bộ nội dung của gói khởi đầu',
+                'pricing.custom.f2': 'Website nhiều trang (giới thiệu, dịch vụ, tin tức...)',
+                'pricing.custom.f3': 'Hỗ trợ cập nhật nội dung và hình ảnh định kỳ',
+                'pricing.custom.f4': 'Thiết lập biểu mẫu liên hệ và SEO cơ bản',
+                'pricing.custom.cta': 'Yêu cầu báo giá / Tư vấn',
+                'pricing.note': '※ Phí hàng tháng thay đổi theo <strong>độ phức tạp của website (số trang, tính năng)</strong> và <strong>lưu lượng truy cập, dữ liệu</strong>. Chúng tôi luôn gửi báo giá rõ ràng trước khi thực hiện.',
+                'pricing.trialTitle': 'Ưu đãi có giới hạn: Miễn phí thiết kế và dùng thử 2 tháng',
+                'pricing.trialDesc': 'Bạn có thể trải nghiệm website trong 2 tháng và chỉ chuyển sang gói hàng tháng nếu hài lòng. Chúng tôi không chèo kéo.',
+                'pricing.trialBook': 'Xem lịch đặt hẹn',
+                'pricing.trialContact': 'Liên hệ qua email',
+                'footer.areas': 'Khu vực hỗ trợ: Fujimino, Fujimi, Kawagoe, Miyoshi, Shiki, Asaka, Niiza, Tokorozawa và toàn tỉnh Saitama',
+                'footer.copy': '© 2026 Hỗ trợ DX địa phương. Bảo lưu mọi quyền.',
+                'mobile.home': '🏠 Trang chủ',
+                'mobile.cases': '🏆 Dự án',
+                'mobile.cta': 'Tư vấn miễn phí'
+            },
+            ko: {
+                pageTitle: '요금 안내 | 지역 DX 지원실',
+                brand: '지역 DX 지원실',
+                'nav.pricing': '요금 안내',
+                'nav.cases': '제작 사례',
+                'nav.documents': '자료',
+                'nav.cta': '무료 상담',
+                'notice.badge': '공지사항',
+                'notice.viewAll': '자세히 보기',
+                'notice.close': '닫기',
+                'notice.modalTitle': '공지사항',
+                'notice.loading': '공지사항을 불러오는 중...',
+                'notice.empty': '현재 새로운 공지사항이 없습니다.',
+                'notice.error': '공지사항을 불러오지 못했습니다.',
+                'pricing.badge': '투명한 요금・지역 지원 가격',
+                'pricing.title': '알기 쉬운 요금제',
+                'pricing.subtitle': '명함처럼 간단한 한 페이지부터 본격적인 다중 페이지 사이트까지 유연하게 제작합니다.',
+                'pricing.lite.badge': '추천 · 지역 응원 요금',
+                'pricing.lite.title': '스타트 지원 플랜 (Lite)',
+                'pricing.lite.subtitle': '개인 사업자, 음식점, 소규모 매장에 적합',
+                'pricing.lite.prefix': '월',
+                'pricing.lite.suffix': '엔부터 (세금 포함)',
+                'pricing.lite.f1': '독립 도메인 유지 및 관리비 포함',
+                'pricing.lite.f2': '모바일 대응 한 페이지 소개 사이트',
+                'pricing.lite.f3': '서버 관리 및 상시 SSL(HTTPS) 적용',
+                'pricing.lite.f4': 'Google 지도, 연락처, 영업시간 표시',
+                'pricing.lite.cta': '이 플랜 상담하기',
+                'pricing.custom.title': '표준 DX·관리 플랜 (Custom)',
+                'pricing.custom.subtitle': '여러 페이지, 예약 연결, 정기 업데이트가 필요한 기업용',
+                'pricing.custom.price': '별도 견적',
+                'pricing.custom.priceNote': '(상담 무료)',
+                'pricing.custom.f1': '스타트 지원 플랜의 모든 항목 포함',
+                'pricing.custom.f2': '다중 페이지 제작 (회사 소개, 서비스, 공지 등)',
+                'pricing.custom.f3': '정기적인 텍스트 및 이미지 업데이트 대행',
+                'pricing.custom.f4': '문의 양식 설치 및 기본 SEO',
+                'pricing.custom.cta': '견적 및 상담 요청',
+                'pricing.note': '※ 월 이용료는 <strong>홈페이지의 복잡도(페이지 수·기능)</strong>와 <strong>접속 및 데이터 사용량</strong>에 따라 달라집니다. 작업 전에 반드시 명확한 견적을 안내합니다.',
+                'pricing.trialTitle': '기간 한정 혜택: 초기 제작비 무료 및 2개월 무료 체험',
+                'pricing.trialDesc': '먼저 2개월 동안 사이트를 사용해 보시고, 결과에 만족하실 경우에만 월간 계약으로 전환됩니다. 강매는 없습니다.',
+                'pricing.trialBook': '예약 캘린더 보기',
+                'pricing.trialContact': '이메일 문의',
+                'footer.areas': '지원 지역: 사이타마현 후지미노시(가미후쿠오카), 후지미시, 가와고에시, 미요시초, 시키시, 아사카시, 니자시, 도코로자와시 및 사이타마현 전역',
+                'footer.copy': '© 2026 지역 DX 지원실. All rights reserved.',
+                'mobile.home': '🏠 홈',
+                'mobile.cases': '🏆 사례',
+                'mobile.cta': '무료 상담'
+            }
+        };
+
+        let currentLang = localStorage.getItem('dx_lang') || 'ja';
+        if (!translations[currentLang]) currentLang = 'ja';
+        let noticeState = 'loading';
+        let fullNoticeText = '';
+
+        function updateNoticeDisplay() {
+            const t1 = document.getElementById('noticeMarqueeText1');
+            const t2 = document.getElementById('noticeMarqueeText2');
+            const modalBody = document.getElementById('noticeModalBody');
+            if (!t1 || !t2 || !modalBody) return;
+
+            if (noticeState === 'loaded') {
+                const singleLine = fullNoticeText.replace(/\s+/g, ' ').trim();
+                t1.textContent = singleLine;
+                t2.textContent = singleLine;
+                modalBody.textContent = fullNoticeText;
+            } else {
+                const key = noticeState === 'empty' ? 'notice.empty' : (noticeState === 'error' ? 'notice.error' : 'notice.loading');
+                const msg = translations[currentLang][key];
+                t1.textContent = msg;
+                t2.textContent = msg;
+                modalBody.textContent = msg;
+            }
+        }
+
+        function closeNoticeBanner(event) {
+            if (event) event.stopPropagation();
+            const banner = document.getElementById('noticeBanner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        function openNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNoticeModal() {
+            const modal = document.getElementById('noticeModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleLangMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('langMenu');
+            const trigger = document.getElementById('langTriggerBtn');
+            if (!menu || !trigger) return;
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        }
+
+        function closeLangMenu() {
+            const menu = document.getElementById('langMenu');
+            const trigger = document.getElementById('langTriggerBtn');
+            if (menu) menu.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('langDropdownWrap');
+            if (wrap && !wrap.contains(e.target)) closeLangMenu();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeNoticeModal();
+                closeLangMenu();
+            }
+        });
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            localStorage.setItem('dx_lang', lang);
+
+            const dict = translations[lang];
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-html]').forEach(el => {
+                const key = el.getAttribute('data-i18n-html');
+                if (dict[key] !== undefined) el.innerHTML = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (dict[key] !== undefined) el.setAttribute('aria-label', dict[key]);
+            });
+
+            updateNoticeDisplay();
+
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                const isActive = btn.getAttribute('data-lang-btn') === lang;
+                btn.classList.toggle('bg-blue-50', isActive);
+                btn.classList.toggle('text-blue-700', isActive);
+                btn.classList.toggle('font-bold', isActive);
+                btn.classList.toggle('text-slate-700', !isActive);
+                if (isActive) {
+                    const svg = btn.querySelector('svg');
+                    const flagIcon = document.getElementById('currentFlagIcon');
+                    if (svg && flagIcon) {
+                        flagIcon.innerHTML = svg.outerHTML;
+                    }
+                }
+            });
+
+            closeLangMenu();
+        }
+
+        async function loadNotice() {
+            const banner = document.getElementById('noticeBanner');
+            try {
+                const res = await fetch('https://rv.fujimino.fyi/api/public/group-activities/44/notice');
+                if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
+                const data = await res.json();
+                const noticeText = typeof data.notice === 'string' ? data.notice.trim() : '';
+
+                if (noticeText) {
+                    noticeState = 'loaded';
+                    fullNoticeText = noticeText;
+                    updateNoticeDisplay();
+                } else {
+                    noticeState = 'empty';
+                    updateNoticeDisplay();
+                    if (banner) banner.classList.add('hidden');
+                }
+            } catch (err) {
+                console.error('お知らせの取得に失敗しました:', err);
+                noticeState = 'error';
+                updateNoticeDisplay();
+            }
+        }
+
+        function hidePageLoader() {
+            const loader = document.getElementById('pageLoader');
+            if (loader) loader.classList.add('is-hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setLanguage(currentLang);
+            const loaderText = document.getElementById('pageLoaderText');
+            if (loaderText) {
+                loaderText.textContent = currentLang === 'zh' ? '正在加载数据...' : (currentLang === 'en' ? 'Loading...' : (currentLang === 'vi' ? 'Đang tải...' : (currentLang === 'ko' ? '불러오는 중...' : '読み込み中...')));
+            }
+            const safetyTimer = setTimeout(hidePageLoader, 3000);
+            Promise.allSettled([loadNotice()]).finally(() => {
+                clearTimeout(safetyTimer);
+                hidePageLoader();
+            });
+        });
+    </script>
+</body>
+
+</html>
