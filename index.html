@@ -2100,7 +2100,9 @@
                 calendarMonth = data.yearMonth || month || '';
                 calendarStatus = 'loaded';
 
-                if (data.selectedDate) {
+                if (date) {
+                    selectedDate = date;
+                } else if (data.selectedDate) {
                     selectedDate = data.selectedDate;
                 } else if (!selectedDate && Array.isArray(data.calendar)) {
                     const firstAvail = data.calendar.find(d => d.available && !d.isPast && !d.isFull)
@@ -2136,7 +2138,10 @@
                 loaderText.textContent = loadingMessages[currentLang] || '読み込み中...';
             }
             const safetyTimer = setTimeout(hidePageLoader, 3000);
-            Promise.allSettled([loadNotice(), loadCalendar('', '')]).finally(() => {
+            const today = new Date();
+            const todayDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+            const todayMonth = todayDate.slice(0, 7);
+            Promise.allSettled([loadNotice(), loadCalendar(todayMonth, todayDate)]).finally(() => {
                 clearTimeout(safetyTimer);
                 hidePageLoader();
             });
