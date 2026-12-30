@@ -27,11 +27,11 @@
 スタート応援プランの最低料金です。独自ドメインの維持・管理、スマートフォン対応の1ページ紹介サイト、サーバー管理、SSLなどを含みます。実際の料金は内容に応じた事前見積もりでご確認ください。
 
 ## 主要ページ
-- ホームページ制作・相談: https://fujimino.fyi/
-- 料金プラン: https://fujimino.fyi/pricing.html
-- 制作サンプル・実績: https://fujimino.fyi/cases.html
-- 資料: https://fujimino.fyi/documents.html
+- ホームページ制作・相談: https://hp.fujimino.fyi/
+- 料金プラン: https://hp.fujimino.fyi/pricing.html
+- 制作サンプル・実績: https://hp.fujimino.fyi/cases.html
+- 資料: https://hp.fujimino.fyi/documents.html
 
 ## 連絡先
 - メール: info@fujimino.fyi
-- オンライン相談予約: https://fujimino.fyi/#calendar
+- オンライン相談予約: https://hp.fujimino.fyi/#calendar

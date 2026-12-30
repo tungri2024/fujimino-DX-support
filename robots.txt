@@ -20,5 +20,5 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://fujimino.fyi/sitemap.xml
-# LLMs: https://fujimino.fyi/llms.txt
+Sitemap: https://hp.fujimino.fyi/sitemap.xml
+# LLMs: https://hp.fujimino.fyi/llms.txt
